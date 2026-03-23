@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>365 Days With God — A Heart-Shift Bible Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8B6F2E;
+    --ink: #1A1208;
+    --parchment: #F5EDD8;
+    --parchment-dark: #EDE0C4;
+    --cream: #FAF5E8;
+    --rust: #8B3A1A;
+    --deep: #0F0A04;
+    --muted: #6B5C3E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  header {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+
+  header::after {
+    content: '';
+    display: block;
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 30px auto 0;
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 6vw, 58px);
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-style: italic;
+    color: var(--parchment);
+    opacity: 0.7;
+    max-width: 520px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+
+  .anchor-verse {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gold);
+    opacity: 0.85;
+    letter-spacing: 0.02em;
+  }
+
+  /* Nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 10, 4, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  nav button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    padding: 14px 10px;
+    cursor: pointer;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  nav button:hover, nav button.active {
+    color: var(--gold-light);
+  }
+
+  nav button.active {
+    border-bottom: 1px solid var(--gold);
+  }
+
+  /* Main layout */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* Phase header */
+  .phase {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .phase.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .phase-header {
+    text-align: center;
+    padding: 60px 0 40px;
+    position: relative;
+  }
+
+  .phase-number {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold-dim);
+    margin-bottom: 12px;
+  }
+
+  .phase-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 4vw, 36px);
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .phase-theme {
+    font-style: italic;
+    color: var(--parchment);
+    opacity: 0.65;
+    font-size: 17px;
+    max-width: 600px;
+    margin: 0 auto 12px;
+    line-height: 1.6;
+  }
+
+  .phase-anchor {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+
+  .phase-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    margin: 30px auto;
+  }
+
+  /* Weeks */
+  .week {
+    margin-bottom: 40px;
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .week:hover {
+    border-color: rgba(201,168,76,0.25);
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: rgba(201,168,76,0.05);
+    cursor: pointer;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    user-select: none;
+  }
+
+  .week-header:hover { background: rgba(201,168,76,0.08); }
+
+  .week-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+  }
+
+  .week-focus {
+    font-style: italic;
+    font-size: 15px;
+    color: var(--parchment);
+    opacity: 0.7;
+  }
+
+  .week-toggle {
+    font-size: 18px;
+    color: var(--gold-dim);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .week.open .week-toggle { transform: rotate(180deg); }
+
+  .week-body {
+    display: none;
+    padding: 0;
+  }
+
+  .week.open .week-body { display: block; }
+
+  /* Day rows */
+  .day {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+
+  .day:last-child { border-bottom: none; }
+  .day:hover { background: rgba(201,168,76,0.04); }
+
+  .day.done { opacity: 0.45; }
+  .day.done .day-ref { text-decoration: line-through; }
+
+  .day-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gold-dim);
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  .day-content { flex: 1; }
+
+  .day-ref {
+    font-size: 17px;
+    color: var(--parchment);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .day-note {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+    display: block;
+  }
+
+  .day-check {
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 11px;
+    color: transparent;
+  }
+
+  .day.done .day-check {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    color: var(--deep);
+  }
+
+  /* Progress */
+  .progress-bar-wrap {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 0 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .progress-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 3px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-count {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gold-dim);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Reflection prompts */
+  .reflection {
+    background: rgba(201,168,76,0.04);
+    border-left: 2px solid var(--gold-dim);
+    padding: 16px 20px;
+    margin: 8px 24px 8px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .reflection p {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .reflection strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    margin-bottom: 6px;
+    font-style: normal;
+  }
+
+  /* Reset btn */
+  .reset-btn {
+    display: block;
+    margin: 0 auto 40px;
+    background: none;
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--muted);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  @media (max-width: 600px) {
+    .day { grid-template-columns: 44px 1fr auto; gap: 10px; padding: 12px 16px; }
+    .week-header { padding: 16px; }
+    nav button { font-size: 8px; padding: 12px 7px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">A Year of Transformation</div>
+  <h1>365 Days<br>With God</h1>
+  <p class="subtitle">A heart-shift Bible study plan built around one unshakeable truth — He is near, and those who seek Him will find Him.</p>
+  <div class="anchor-verse">"You, God, are my God, earnestly I seek you." — Psalm 63:1</div>
+</header>
+
+<nav id="phase-nav">
+  <button onclick="showPhase(0)" class="active">I. Seek</button>
+  <button onclick="showPhase(1)">II. Near</button>
+  <button onclick="showPhase(2)">III. Faithful</button>
+  <button onclick="showPhase(3)">IV. Power</button>
+  <button onclick="showPhase(4)">V. Love</button>
+  <button onclick="showPhase(5)">VI. Dark</button>
+  <button onclick="showPhase(6)">VII. Dwell</button>
+  <button onclick="showPhase(7)">VIII. Word</button>
+  <button onclick="showPhase(8)">IX. Praise</button>
+  <button onclick="showPhase(9)">X. Mission</button>
+  <button onclick="showPhase(10)">XI. Character</button>
+  <button onclick="showPhase(11)">XII. Kingdom</button>
+  <button onclick="showPhase(12)">XIII. Eternity</button>
+</nav>
+
+<main id="main-content">
+  <div class="progress-bar-wrap">
+    <span class="progress-label">Journey</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <span class="progress-count" id="progress-count">0 / 365</span>
+  </div>
+  <button class="reset-btn" onclick="resetProgress()">Reset Progress</button>
+  <div id="phases-container"></div>
+</main>
+
+<script>
+const PHASES = [
+  {
+    num: "Phase I", title: "Earnest Seeking", days: "Days 1–28",
+    theme: "The posture of the heart that finds God. Learn what it means to pursue Him with everything.",
+    anchor: "Psalm 63:1 — \"My soul thirsts for you, my body longs for you.\"",
+    weeks: [
+      {
+        label: "Week 1", focus: "The Seeking Heart",
+        reflection: "This week: Ask yourself each morning — what am I actually thirsting for? Let these psalms realign your appetite.",
+        days: [
+          { ref: "Psalm 63", note: "The classic of desperate, joyful longing for God" },
+          { ref: "Psalm 42", note: "As the deer pants — when you feel spiritually dry" },
+          { ref: "Psalm 43", note: "Sequel to Ps 42 — putting hope in God against all odds" },
+          { ref: "Psalm 84", note: "How lovely is your dwelling place — yearning for God's presence" },
+          { ref: "Deuteronomy 4:29", note: "Seek him with all your heart and soul — the promise" },
+          { ref: "Matthew 5:1–12", note: "Blessed are those who hunger and thirst for righteousness" },
+          { ref: "Jeremiah 29:11–14", note: "You will seek me and find me when you seek with all your heart" },
+        ]
+      },
+      {
+        label: "Week 2", focus: "What Seeking Looks Like",
+        reflection: "Seeking isn't passive. These passages show the disciplines and postures that open us to God.",
+        days: [
+          { ref: "Psalm 27", note: "One thing I ask — to dwell in God's presence all my days" },
+          { ref: "Psalm 5", note: "Morning prayers — seeking God at the start of each day" },
+          { ref: "Luke 11:1–13", note: "Ask, seek, knock — the audacity of prayer (anaideia)" },
+          { ref: "1 Chronicles 16:8–12", note: "Seek his face always — the command to continual seeking" },
+          { ref: "Isaiah 55:6–7", note: "Seek the LORD while he may be found" },
+          { ref: "Hebrews 11:6", note: "He rewards those who earnestly seek him" },
+          { ref: "Psalm 119:1–16", note: "Blessed are those who seek God with all their heart" },
+        ]
+      },
+      {
+        label: "Week 3", focus: "Obstacles to Seeking",
+        reflection: "What gets in the way? This week examines the things that compete for the God-shaped space in us.",
+        days: [
+          { ref: "Luke 10:38–42", note: "Martha and Mary — distraction vs. the one thing needed" },
+          { ref: "Matthew 13:1–23", note: "The Sower — what chokes the Word in our lives" },
+          { ref: "Psalm 73", note: "Asaph's crisis of faith — what happens when God feels distant" },
+          { ref: "Hosea 10:12", note: "Break up your unplowed ground — preparing the heart" },
+          { ref: "James 4:1–10", note: "Draw near to God and he will draw near to you" },
+          { ref: "Lamentations 3:21–33", note: "Great is your faithfulness — seeking God in despair" },
+          { ref: "Psalm 139:1–12", note: "Where can I go from your Spirit? God is inescapable" },
+        ]
+      },
+      {
+        label: "Week 4", focus: "Fasting, Prayer & Stillness",
+        reflection: "The ancient disciplines aren't religious boxes — they are weapons of seeking. Use them this week.",
+        days: [
+          { ref: "Isaiah 58:1–12", note: "True fasting — what God actually calls us to" },
+          { ref: "Matthew 6:5–18", note: "The Lord's Prayer — Jesus on how to seek in secret" },
+          { ref: "Psalm 46", note: "Be still and know that I am God" },
+          { ref: "1 Kings 19:1–18", note: "Elijah under the juniper tree — God's gentleness in burnout" },
+          { ref: "Habakkuk 2:1–4", note: "I will stand at my watch — waiting on God" },
+          { ref: "Zephaniah 3:14–17", note: "He will quiet you with his love — the God who sings over you" },
+          { ref: "Psalm 131", note: "Stillness and contentment — the weaned child on its mother" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase II", title: "God Is With You", days: "Days 29–56",
+    theme: "The great reversal of loneliness and fear. God is not far — He is here. These passages will drill that into your bones.",
+    anchor: "Isaiah 41:10 — \"Do not fear, for I am with you.\"",
+    weeks: [
+      {
+        label: "Week 5", focus: "Emmanuel — God With Us",
+        reflection: "The incarnation isn't just Christmas theology. God entered space and time to be near. Let that hit you.",
+        days: [
+          { ref: "Isaiah 41:8–13", note: "Do not fear, I am with you — the most repeated command in Scripture" },
+          { ref: "Matthew 1:18–23", note: "Emmanuel — God with us, the fulfilment" },
+          { ref: "John 1:1–18", note: "The Word became flesh and dwelt among us" },
+          { ref: "Joshua 1:1–9", note: "Be strong and courageous — God's presence empowers" },
+          { ref: "Genesis 28:10–22", note: "Jacob's ladder — God appears in an ordinary place" },
+          { ref: "Exodus 3:1–15", note: "The burning bush — God meets Moses in his wilderness" },
+          { ref: "Psalm 139:7–18", note: "You hem me in behind and before" },
+        ]
+      },
+      {
+        label: "Week 6", focus: "He Is Near the Broken",
+        reflection: "God doesn't appear when we've cleaned ourselves up. He runs to us in our mess.",
+        days: [
+          { ref: "Psalm 34:18", note: "The LORD is close to the brokenhearted — meditate on just this verse" },
+          { ref: "Luke 15:11–32", note: "The prodigal son — the Father who runs" },
+          { ref: "Psalm 22", note: "My God, my God, why have you forsaken me — yet God doesn't despise affliction" },
+          { ref: "Isaiah 57:14–19", note: "I live with the contrite and lowly in spirit" },
+          { ref: "2 Corinthians 12:1–10", note: "My power is made perfect in weakness" },
+          { ref: "Matthew 11:28–30", note: "Come to me, all who are weary" },
+          { ref: "Psalm 116", note: "He hears my voice, he turns his ear to me" },
+        ]
+      },
+      {
+        label: "Week 7", focus: "He Goes Before You",
+        reflection: "Your future is not unguarded. These passages show God ahead of you in every situation.",
+        days: [
+          { ref: "Deuteronomy 31:6–8", note: "He goes before you — said to Israel before the promised land" },
+          { ref: "Isaiah 52:12", note: "The LORD will go before you, the God of Israel your rear guard" },
+          { ref: "Exodus 13:21–22", note: "The pillar of cloud and fire — God's GPS" },
+          { ref: "Psalm 23", note: "The Lord is my Shepherd — the most comforting portrait of God's leading" },
+          { ref: "John 10:1–15", note: "I am the Good Shepherd — the theology behind Psalm 23" },
+          { ref: "Isaiah 30:21", note: "Whether you turn right or left, you will hear a voice" },
+          { ref: "Psalm 32", note: "I will instruct you and teach you in the way you should go" },
+        ]
+      },
+      {
+        label: "Week 8", focus: "The Presence in Impossible Places",
+        reflection: "Prison. Lions' dens. Furnaces. God specialises in showing up in the places we least expect.",
+        days: [
+          { ref: "Daniel 3:13–30", note: "Shadrach, Meshach, Abednego — a fourth man in the fire" },
+          { ref: "Daniel 6:1–28", note: "Daniel in the lions' den — sealed in with God" },
+          { ref: "Acts 16:16–40", note: "Paul and Silas in prison — worship at midnight, earthquake at dawn" },
+          { ref: "Genesis 39:1–23", note: "Joseph in prison — the LORD was with Joseph" },
+          { ref: "Psalm 91", note: "He who dwells in the shelter of the Most High — radical protection" },
+          { ref: "Acts 7:54–60", note: "Stephen's death — he saw heaven open before he fell" },
+          { ref: "Romans 8:31–39", note: "Nothing can separate us from the love of God" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase III", title: "His Faithfulness", days: "Days 57–84",
+    theme: "God has never broken a promise. Building your faith on His track record — in Scripture and in your own life.",
+    anchor: "Lamentations 3:23 — \"Great is your faithfulness.\"",
+    weeks: [
+      {
+        label: "Week 9", focus: "The Covenant God",
+        reflection: "God makes covenants. Commitments. He binds himself to his word. This week study what He has promised you.",
+        days: [
+          { ref: "Genesis 15", note: "God's covenant with Abraham — he passes through the pieces alone" },
+          { ref: "Genesis 17:1–8", note: "I will be your God — the covenant of presence" },
+          { ref: "Exodus 6:1–8", note: "The seven 'I will' promises to Israel" },
+          { ref: "Jeremiah 31:31–34", note: "The new covenant — written on hearts, not tablets" },
+          { ref: "Hebrews 8:6–13", note: "Jesus as mediator of a better covenant" },
+          { ref: "2 Corinthians 1:20", note: "All God's promises are Yes in Christ" },
+          { ref: "Psalm 89:1–8", note: "I will sing of the LORD's great love forever" },
+        ]
+      },
+      {
+        label: "Week 10", focus: "Remembered by God",
+        reflection: "You are not forgotten. These stories show God's memory is longer than your hardship.",
+        days: [
+          { ref: "Genesis 8:1", note: "But God remembered Noah — one of the most powerful verses in the Bible" },
+          { ref: "1 Samuel 1", note: "Hannah remembered — God opens the womb after years of silence" },
+          { ref: "Luke 23:39–43", note: "Remember me — the thief on the cross, remembered in eternity" },
+          { ref: "Psalm 105:1–15", note: "He remembered his holy promise" },
+          { ref: "Isaiah 49:14–16", note: "I have engraved you on the palms of my hands" },
+          { ref: "Nehemiah 1", note: "Nehemiah's prayer — appealing to God's covenant faithfulness" },
+          { ref: "Psalm 136", note: "His love endures forever — 26 times" },
+        ]
+      },
+      {
+        label: "Week 11", focus: "Faithful Through Generations",
+        reflection: "Your faith stands on the shoulders of countless others. Let their testimony fuel yours.",
+        days: [
+          { ref: "Hebrews 11:1–16", note: "The great hall of faith — what faithfulness looks like in real lives" },
+          { ref: "Hebrews 11:17–40", note: "More heroes — many did not see the fulfilment in their lifetime" },
+          { ref: "Deuteronomy 7:9", note: "He keeps his covenant to a thousand generations" },
+          { ref: "Psalm 78:1–16", note: "The retelling of God's deeds — building generational faith" },
+          { ref: "1 Kings 18:30–39", note: "Elijah calls on the God of Abraham, Isaac and Israel — names matter" },
+          { ref: "Acts 2:14–36", note: "Peter's sermon — God's faithfulness from David to Jesus" },
+          { ref: "Psalm 77", note: "I will remember the deeds of the LORD" },
+        ]
+      },
+      {
+        label: "Week 12", focus: "When Faithfulness is Hard to See",
+        reflection: "Seasons of silence are not seasons of abandonment. This week builds trust for the dark stretches.",
+        days: [
+          { ref: "Psalm 88", note: "The darkest psalm — no resolution, but still directed at God" },
+          { ref: "Job 1–2", note: "The setup — God allows suffering, but he is not absent" },
+          { ref: "Job 38:1–18", note: "God speaks from the whirlwind — perspective shift" },
+          { ref: "Job 42:1–6", note: "I had heard of you, but now my eyes have seen you" },
+          { ref: "Habakkuk 3:17–19", note: "Even if nothing goes right — yet I will rejoice" },
+          { ref: "Romans 5:1–5", note: "Suffering produces perseverance, character, hope" },
+          { ref: "James 1:2–12", note: "The testing of your faith produces perseverance" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase IV", title: "His Power", days: "Days 85–112",
+    theme: "The God you seek is not small. These chapters build holy awe — a fear that casts out every other fear.",
+    anchor: "Jeremiah 32:27 — \"Is anything too hard for me?\"",
+    weeks: [
+      {
+        label: "Week 13", focus: "Creator Power",
+        reflection: "The same God who spoke galaxies into existence is the one you pray to. Let that truth lift your prayers.",
+        days: [
+          { ref: "Genesis 1", note: "In the beginning — the power of God's word alone" },
+          { ref: "Job 38–39", note: "God tours creation with Job — where were you?" },
+          { ref: "Psalm 19", note: "The heavens declare the glory of God" },
+          { ref: "Psalm 104", note: "A hymn to the Creator — God as sustainer of all things" },
+          { ref: "Isaiah 40:12–31", note: "He who created the stars also gives strength to the weary" },
+          { ref: "Colossians 1:15–20", note: "Christ as the firstborn over all creation" },
+          { ref: "Revelation 4", note: "The throne room — all creation worships the Creator" },
+        ]
+      },
+      {
+        label: "Week 14", focus: "Miracles and the Impossible",
+        reflection: "God loves to do what cannot be explained. These accounts build expectant faith.",
+        days: [
+          { ref: "Exodus 14:10–31", note: "The parting of the Red Sea — God makes a way" },
+          { ref: "Joshua 3", note: "The Jordan parts again — God's power is not a one-off" },
+          { ref: "2 Kings 4:1–7", note: "The widow's oil — God multiplies what you bring" },
+          { ref: "John 11:1–44", note: "Lazarus raised — four days dead, and Jesus is still not too late" },
+          { ref: "Mark 5:21–43", note: "Two healing miracles — one deliberate, one interruption" },
+          { ref: "Acts 3:1–10", note: "Peter heals at the temple gate — in Jesus' name" },
+          { ref: "Ephesians 3:20–21", note: "He is able to do immeasurably more than we ask or imagine" },
+        ]
+      },
+      {
+        label: "Week 15", focus: "Power Over Darkness",
+        reflection: "Your enemy is real — but so is your authority. These passages establish who has the final word.",
+        days: [
+          { ref: "Luke 4:1–13", note: "The temptation of Jesus — how to stand when attacked" },
+          { ref: "Colossians 2:13–15", note: "He disarmed the powers and made a public spectacle of them" },
+          { ref: "Ephesians 6:10–20", note: "The armour of God — daily warfare dressed as worship" },
+          { ref: "Revelation 12:7–12", note: "Satan thrown down — overcome by the blood of the Lamb" },
+          { ref: "1 John 4:4", note: "Greater is he who is in you — let this settle" },
+          { ref: "Romans 16:20", note: "The God of peace will soon crush Satan under your feet" },
+          { ref: "Psalm 2", note: "The Lord laughs — the kings of the earth are no threat to God" },
+        ]
+      },
+      {
+        label: "Week 16", focus: "The Power Available to You",
+        reflection: "This isn't spectator faith. The resurrection power that raised Christ is in you. This week, walk in it.",
+        days: [
+          { ref: "Acts 1:4–8", note: "You will receive power when the Holy Spirit comes" },
+          { ref: "Acts 2:1–21", note: "Pentecost — power poured out on ordinary people" },
+          { ref: "Ephesians 1:15–23", note: "That same power at work in us — Paul's prayer" },
+          { ref: "Romans 8:9–17", note: "The Spirit of him who raised Jesus lives in you" },
+          { ref: "Philippians 4:13", note: "I can do all things through Christ who strengthens me — context matters" },
+          { ref: "2 Timothy 1:7", note: "God has not given us a spirit of fear, but of power" },
+          { ref: "Zechariah 4:6", note: "Not by might, not by power, but by my Spirit" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase V", title: "His Love", days: "Days 113–140",
+    theme: "The love of God is not an emotion — it is a force. These chapters will ruin you for lesser loves.",
+    anchor: "Romans 8:38–39 — \"Nothing can separate us from the love of God.\"",
+    weeks: [
+      {
+        label: "Week 17", focus: "The Character of God's Love",
+        reflection: "Hesed — the Hebrew word for God's unfailing covenant love. This week, learn what it actually means.",
+        days: [
+          { ref: "1 Corinthians 13", note: "The nature of love — read this as a description of God toward you" },
+          { ref: "Psalm 36:5–10", note: "Your love reaches to the heavens" },
+          { ref: "Psalm 103", note: "He crowns you with love and compassion — the full picture" },
+          { ref: "Romans 5:6–11", note: "While we were still sinners — the timing of God's love" },
+          { ref: "1 John 4:7–21", note: "God is love — the fullest theological statement" },
+          { ref: "Ephesians 3:14–21", note: "To grasp how wide and long and high and deep..." },
+          { ref: "Psalm 145", note: "The LORD is gracious and compassionate, slow to anger" },
+        ]
+      },
+      {
+        label: "Week 18", focus: "Loved Before You Earned It",
+        reflection: "You did not earn this love. You cannot lose it. These passages destroy performance-based faith.",
+        days: [
+          { ref: "Deuteronomy 7:6–9", note: "Not because you were the greatest — he set his love on you" },
+          { ref: "Hosea 2:14–23", note: "God's pursuit of faithless Israel — Gomer as Israel as us" },
+          { ref: "Luke 15:1–10", note: "The lost sheep and the lost coin — heaven rejoices over one" },
+          { ref: "John 3:16–21", note: "For God so loved — the logic of grace" },
+          { ref: "Titus 3:3–7", note: "Not because of our righteousness — his mercy saved us" },
+          { ref: "Psalm 51", note: "David after sin — the love that restores" },
+          { ref: "Romans 8:1", note: "No condemnation — the verdict on those who are in Christ" },
+        ]
+      },
+      {
+        label: "Week 19", focus: "God as Father",
+        reflection: "Father — the most radical thing Jesus taught us to call God. This week, receive it.",
+        days: [
+          { ref: "Matthew 6:25–34", note: "Your heavenly Father knows what you need" },
+          { ref: "Luke 15:11–32", note: "The father runs — revisit this with new eyes" },
+          { ref: "Romans 8:14–17", note: "You received the Spirit of adoption — Abba, Father" },
+          { ref: "Galatians 4:1–7", note: "No longer a slave but a son — heirs through God" },
+          { ref: "Isaiah 64:8", note: "We are the clay, you are the potter — we are all your work" },
+          { ref: "1 John 3:1–3", note: "See what great love the Father has lavished on us" },
+          { ref: "Psalm 27", note: "Revisit — my father and mother may forsake me, but the LORD will receive me" },
+        ]
+      },
+      {
+        label: "Week 20", focus: "The Cross as the Proof",
+        reflection: "The cross is not a symbol. It is the event that proves everything else. This week, sit in it.",
+        days: [
+          { ref: "Isaiah 53", note: "The suffering servant — the cross in prophecy, 700 years early" },
+          { ref: "Mark 15:1–47", note: "The crucifixion — read slowly, without rushing to the resurrection" },
+          { ref: "Romans 3:21–26", note: "The atonement explained — God's justice and mercy met" },
+          { ref: "Colossians 1:19–23", note: "Through his blood, to reconcile everything to himself" },
+          { ref: "Hebrews 9:11–28", note: "The once-for-all sacrifice — no repeat performance needed" },
+          { ref: "John 19:28–30", note: "It is finished — tetelestai — paid in full" },
+          { ref: "Galatians 2:20", note: "I have been crucified with Christ — the great exchange" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase VI", title: "Faith in the Dark", days: "Days 141–168",
+    theme: "The psalms of descent. The prayers of the abandoned. What to do when God feels silent.",
+    anchor: "Psalm 22:24 — \"He has not despised the suffering of the afflicted one.\"",
+    weeks: [
+      {
+        label: "Week 21", focus: "Honest Prayer",
+        reflection: "The Psalms give us permission to be brutally honest with God. This week, stop performing.",
+        days: [
+          { ref: "Psalm 13", note: "How long, LORD? — the cry of the abandoned" },
+          { ref: "Psalm 22", note: "My God, my God — suffering without silence before God" },
+          { ref: "Psalm 55", note: "If only I had wings — the desire to escape" },
+          { ref: "Psalm 77", note: "Will the LORD reject forever? — honest wrestling" },
+          { ref: "Psalm 88", note: "The darkest psalm — no resolution, just darkness directed at God" },
+          { ref: "Jeremiah 20:7–18", note: "Jeremiah's despair — the prophet at his lowest" },
+          { ref: "Numbers 11:10–15", note: "Moses: 'Kill me now' — God's response to burnout" },
+        ]
+      },
+      {
+        label: "Week 22", focus: "Lament as Worship",
+        reflection: "Lament is not faithlessness — it is faith that refuses to look away. This week, let grief be holy.",
+        days: [
+          { ref: "Lamentations 1", note: "The city in ruins — grief without pretence" },
+          { ref: "Lamentations 3:1–33", note: "The tunnel and the turning — great is your faithfulness appears in the dark" },
+          { ref: "Psalm 102", note: "A prayer when overwhelmed — God's permanence over our frailty" },
+          { ref: "2 Corinthians 1:3–11", note: "The God of all comfort — Paul's theology of suffering" },
+          { ref: "1 Peter 4:12–19", note: "Do not be surprised at the fiery trial" },
+          { ref: "Revelation 21:1–5", note: "He will wipe every tear — the end of lament" },
+          { ref: "Psalm 30", note: "Weeping endures for a night, but joy comes in the morning" },
+        ]
+      },
+      {
+        label: "Week 23", focus: "Waiting on God",
+        reflection: "Waiting is not passive. It is one of the most active and costly things we do. This week, train for it.",
+        days: [
+          { ref: "Isaiah 40:27–31", note: "Those who wait on the LORD will renew their strength" },
+          { ref: "Psalm 40:1–5", note: "I waited patiently for the LORD — and he turned and heard my cry" },
+          { ref: "Habakkuk 2:1–4", note: "I will wait to see what he will say" },
+          { ref: "Micah 7:7–9", note: "I will wait for the God of my salvation" },
+          { ref: "Romans 8:18–27", note: "The whole creation groans — hope in what we do not yet see" },
+          { ref: "Psalm 27:13–14", note: "Wait for the LORD — be strong, take heart" },
+          { ref: "Genesis 21:1–7", note: "Sarah's laughter — the promise that took 25 years" },
+        ]
+      },
+      {
+        label: "Week 24", focus: "The God Who Answers",
+        reflection: "He is not silent forever. This week ends the dark phase with testimony — God speaks, moves, acts.",
+        days: [
+          { ref: "1 Kings 18:41–46", note: "Elijah prays seven times — the cloud the size of a man's hand" },
+          { ref: "Daniel 10:10–14", note: "From the first day — your prayer was heard immediately" },
+          { ref: "Luke 18:1–8", note: "The persistent widow — God will see that his chosen ones get justice" },
+          { ref: "John 16:23–24", note: "Until now you have not asked for anything in my name — ask!" },
+          { ref: "Acts 12:1–17", note: "Peter freed from prison — the church praying without ceasing" },
+          { ref: "Isaiah 65:24", note: "Before they call I will answer" },
+          { ref: "Psalm 34:1–10", note: "I sought the LORD and he answered me — the testimony of the delivered" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase VII", title: "Dwelling With Him", days: "Days 169–196",
+    theme: "From seeking to abiding. The transition from striving to resting in His presence.",
+    anchor: "John 15:5 — \"I am the vine; you are the branches.\"",
+    weeks: [
+      {
+        label: "Week 25", focus: "The Dwelling Place",
+        reflection: "You are not a visitor in God's presence. You are invited to live there. Let that sink in.",
+        days: [
+          { ref: "Psalm 27:4–6", note: "One thing — to dwell in the house of the LORD" },
+          { ref: "Psalm 91", note: "He who dwells in the shelter of the Most High — abiding as protection" },
+          { ref: "John 14:1–7", note: "My Father's house has many rooms — you have a place" },
+          { ref: "John 14:15–23", note: "We will come to him and make our home with him" },
+          { ref: "Revelation 21:1–8", note: "God's dwelling place is now among the people" },
+          { ref: "Psalm 23", note: "Revisit — I will dwell in the house of the LORD forever" },
+          { ref: "Ephesians 2:19–22", note: "Built together to become a dwelling in which God lives" },
+        ]
+      },
+      {
+        label: "Week 26", focus: "Abiding in Christ",
+        reflection: "Abiding is not doing more — it is staying. This week, learn the art of remaining.",
+        days: [
+          { ref: "John 15:1–17", note: "The vine and branches — abiding as the source of fruitfulness" },
+          { ref: "Galatians 5:16–25", note: "Keep in step with the Spirit — the fruit of abiding" },
+          { ref: "Colossians 3:1–17", note: "Set your minds on things above — the daily posture" },
+          { ref: "Philippians 4:4–9", note: "The peace that passes understanding — the fruit of abiding prayer" },
+          { ref: "1 Thessalonians 5:16–24", note: "Pray continually — what constant connection looks like" },
+          { ref: "Psalm 16", note: "I keep my eyes always on the LORD — safety in abiding" },
+          { ref: "Romans 8:5–11", note: "The mind governed by the Spirit is life and peace" },
+        ]
+      },
+      {
+        label: "Week 27", focus: "Rest and Sabbath",
+        reflection: "God built rest into creation. You were not designed to run on empty. This week, practise stopping.",
+        days: [
+          { ref: "Genesis 2:1–3", note: "God rested — the original Sabbath" },
+          { ref: "Exodus 20:8–11", note: "Remember the Sabbath — the command and its reason" },
+          { ref: "Matthew 11:28–30", note: "My yoke is easy — Jesus as our Sabbath rest" },
+          { ref: "Hebrews 4:1–11", note: "There remains a Sabbath rest for the people of God" },
+          { ref: "Psalm 62", note: "My soul finds rest in God alone — rest as trust" },
+          { ref: "Isaiah 30:15", note: "In repentance and rest is your salvation" },
+          { ref: "Psalm 37:1–9", note: "Be still before the LORD and wait patiently" },
+        ]
+      },
+      {
+        label: "Week 28", focus: "Communion and the Table",
+        reflection: "Every time you take communion, you proclaim — he died, he rose, he's coming. This week, remember.",
+        days: [
+          { ref: "Luke 22:14–23", note: "The Last Supper — the meal that changed history" },
+          { ref: "John 6:25–58", note: "I am the bread of life — the sermon that prepared for communion" },
+          { ref: "1 Corinthians 11:17–34", note: "Worthy eating — Paul's theology of the Lord's table" },
+          { ref: "Revelation 19:6–9", note: "The wedding supper of the Lamb — the final communion" },
+          { ref: "Acts 2:42–47", note: "The early church — breaking bread together as a mark of God's presence" },
+          { ref: "Psalm 23:5", note: "You prepare a table before me in the presence of my enemies" },
+          { ref: "Luke 24:13–35", note: "The road to Emmaus — he was known to them in the breaking of bread" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase VIII", title: "The Word of God", days: "Days 197–224",
+    theme: "Your Bible is not a religious book. It is living, active, and sharper than any sword. Treat it accordingly.",
+    anchor: "Hebrews 4:12 — \"The word of God is alive and active.\"",
+    weeks: [
+      {
+        label: "Week 29", focus: "The Nature of the Word",
+        reflection: "What exactly is Scripture? These passages build a high view of the Bible that will change how you read it.",
+        days: [
+          { ref: "2 Timothy 3:14–17", note: "All Scripture is God-breathed — its nature and purpose" },
+          { ref: "Hebrews 4:12–13", note: "Living and active, sharper than a double-edged sword" },
+          { ref: "Psalm 119:89–112", note: "Your word is a lamp to my feet — the psalmist's love of Scripture" },
+          { ref: "Isaiah 55:10–11", note: "My word will not return to me empty" },
+          { ref: "John 1:1–5", note: "In the beginning was the Word — the identity of Scripture" },
+          { ref: "1 Peter 1:22–25", note: "The word of the Lord endures forever" },
+          { ref: "Matthew 5:17–20", note: "Not one jot or tittle will pass from the law — Jesus on Scripture" },
+        ]
+      },
+      {
+        label: "Week 30", focus: "The Word That Transforms",
+        reflection: "God's word does not describe reality — it creates it. These passages show its power to change you.",
+        days: [
+          { ref: "James 1:19–25", note: "Be doers of the word — the mirror that shows and transforms" },
+          { ref: "Romans 12:1–2", note: "Transformed by the renewing of your mind" },
+          { ref: "Psalm 1", note: "Blessed is the one who meditates on God's law day and night" },
+          { ref: "John 17:17", note: "Sanctify them by the truth; your word is truth" },
+          { ref: "Deuteronomy 11:18–21", note: "These words — on your hands, on your foreheads, on your doors" },
+          { ref: "Colossians 3:16", note: "Let the word of Christ dwell in you richly" },
+          { ref: "Psalm 119:11", note: "I have hidden your word in my heart — memorisation as armour" },
+        ]
+      },
+      {
+        label: "Week 31", focus: "Great Stories of the Word",
+        reflection: "Every book has a through-line. This week, zoom out and see the big story of Scripture.",
+        days: [
+          { ref: "Luke 24:44–49", note: "Jesus opens the Scriptures — the Bible is about him" },
+          { ref: "Acts 8:26–40", note: "Philip and the Ethiopian — Scripture explained, belief and baptism" },
+          { ref: "Ezra 7:10", note: "Ezra devoted himself to the study and teaching of the Law" },
+          { ref: "Nehemiah 8:1–12", note: "The great Bible reading — the people weep and celebrate" },
+          { ref: "2 Kings 22–23", note: "Josiah finds the lost Book of the Law — national revival" },
+          { ref: "Acts 17:10–12", note: "The Bereans — examining the Scriptures every day" },
+          { ref: "Revelation 1:1–3", note: "Blessed is the one who reads this prophecy aloud" },
+        ]
+      },
+      {
+        label: "Week 32", focus: "The Psalms as Prayer School",
+        reflection: "The Psalms are 150 lessons in how to talk to God. This week, pray the psalms.",
+        days: [
+          { ref: "Psalm 1", note: "The blessed man — the foundation" },
+          { ref: "Psalm 8", note: "Lord, our Lord, how majestic — wonder and worship" },
+          { ref: "Psalm 19", note: "The heavens declare, the word restores — creation and Scripture together" },
+          { ref: "Psalm 46", note: "God is our refuge — pray this in times of crisis" },
+          { ref: "Psalm 90", note: "Lord, you have been our dwelling place — Moses' prayer on mortality" },
+          { ref: "Psalm 121", note: "I lift up my eyes to the hills — help for the journey" },
+          { ref: "Psalm 150", note: "Praise the LORD — the final crescendo of the entire book" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase IX", title: "Praise and Worship", days: "Days 225–252",
+    theme: "Praise is not the warm-up. It is the weapon. These chapters rewire your posture from complaint to glory.",
+    anchor: "Psalm 22:3 — \"You are enthroned on the praises of Israel.\"",
+    weeks: [
+      {
+        label: "Week 33", focus: "Why We Praise",
+        reflection: "Praise is not for God's ego — it is for your freedom. This week, understand the theology of praise.",
+        days: [
+          { ref: "Psalm 22:3–5", note: "God inhabits the praises of his people — praise as his throne" },
+          { ref: "Psalm 150", note: "Praise him for his acts, for his surpassing greatness" },
+          { ref: "Acts 16:25–34", note: "Praise at midnight — and the foundations shook" },
+          { ref: "2 Chronicles 20:14–24", note: "Jehoshaphat sends the singers first — praise as battle strategy" },
+          { ref: "Isaiah 61:3", note: "A garment of praise instead of a spirit of despair" },
+          { ref: "Hebrews 13:15", note: "The sacrifice of praise — offering it even when it costs" },
+          { ref: "Revelation 5:11–14", note: "Ten thousand times ten thousand — the praise of heaven" },
+        ]
+      },
+      {
+        label: "Week 34", focus: "Sacrifice of Praise",
+        reflection: "The greatest praise comes from the hardest moments. This week, choose praise when it is costly.",
+        days: [
+          { ref: "Job 1:20–22", note: "The LORD gave, the LORD has taken away — Job's first response" },
+          { ref: "Habakkuk 3:17–19", note: "Yet I will rejoice — five-fold loss, one-fold joy" },
+          { ref: "Psalm 57", note: "Be exalted, O God — sung from a cave on the run" },
+          { ref: "Philippians 4:4–7", note: "Rejoice always — said by a man in chains" },
+          { ref: "1 Thessalonians 5:18", note: "Give thanks in all circumstances" },
+          { ref: "Romans 8:28", note: "All things work together for good — the foundation of sacrifice praise" },
+          { ref: "Psalm 34", note: "I will extol the LORD at all times — a psalm written after disgrace" },
+        ]
+      },
+      {
+        label: "Week 35", focus: "Praise in the Psalms",
+        reflection: "This week is a deep dive into the greatest songs ever written. Sing them. Pray them. Mean them.",
+        days: [
+          { ref: "Psalm 95", note: "Come let us sing for joy — the call to corporate worship" },
+          { ref: "Psalm 96", note: "Sing to the LORD a new song — witness praise to the nations" },
+          { ref: "Psalm 98", note: "Shout for joy to the LORD, all the earth" },
+          { ref: "Psalm 100", note: "Enter his gates with thanksgiving — the classic" },
+          { ref: "Psalm 111", note: "Great are the works of the LORD — meditated on by all who delight" },
+          { ref: "Psalm 148", note: "Praise him, sun and moon — cosmic praise" },
+          { ref: "Psalm 149", note: "Sing to the LORD a new song — praise as two-edged sword in battle" },
+        ]
+      },
+      {
+        label: "Week 36", focus: "The Praise of Heaven",
+        reflection: "You are practising for eternity. What you do in worship now is rehearsal for something unending.",
+        days: [
+          { ref: "Isaiah 6:1–8", note: "Holy, holy, holy — the seraphim's perpetual worship" },
+          { ref: "Revelation 4", note: "The elders and living creatures — around the throne" },
+          { ref: "Revelation 5", note: "Worthy is the Lamb — the new song of heaven" },
+          { ref: "Revelation 7:9–17", note: "A great multitude from every nation — the diverse praise of eternity" },
+          { ref: "Revelation 15:2–4", note: "The song of Moses and the Lamb — connecting the Testaments" },
+          { ref: "Revelation 19:1–8", note: "Hallelujah! — the four great hallelujahs" },
+          { ref: "Psalm 22:22–31", note: "All the ends of the earth will remember and turn to the LORD" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase X", title: "Sent on Mission", days: "Days 253–280",
+    theme: "The faith that transforms you always sends you outward. These chapters build a life of faithful witness.",
+    anchor: "John 20:21 — \"As the Father sent me, I am sending you.\"",
+    weeks: [
+      {
+        label: "Week 37", focus: "The Heart of God for the Lost",
+        reflection: "God is not waiting for people to get their act together before he loves them. This week, catch his heart.",
+        days: [
+          { ref: "Luke 15", note: "Three parables of finding the lost — read all together" },
+          { ref: "2 Peter 3:9", note: "He is patient, not wanting anyone to perish" },
+          { ref: "Ezekiel 34:1–16", note: "I myself will search for my sheep — God as the true Shepherd" },
+          { ref: "Matthew 9:35–38", note: "Harvest is plentiful, workers are few — ask the Lord of the harvest" },
+          { ref: "Luke 19:1–10", note: "The Son of Man came to seek and to save the lost — Zacchaeus" },
+          { ref: "Romans 10:13–15", note: "How will they hear without someone preaching?" },
+          { ref: "Acts 13:42–52", note: "Paul and Barnabas — I have made you a light for the Gentiles" },
+        ]
+      },
+      {
+        label: "Week 38", focus: "Your Story as Witness",
+        reflection: "The most powerful testimony you have is your own. This week, learn to carry it.",
+        days: [
+          { ref: "John 9:1–41", note: "The blind man — I don't know theology, but I know this: I was blind, now I see" },
+          { ref: "Mark 5:18–20", note: "Go home and tell what the Lord has done for you" },
+          { ref: "Acts 26:1–23", note: "Paul's testimony — his conversion told again" },
+          { ref: "1 Peter 3:15", note: "Always be ready to give an answer for the hope you have" },
+          { ref: "Psalm 40:9–10", note: "I do not hide your righteousness in my heart" },
+          { ref: "2 Corinthians 5:17–21", note: "We are ambassadors of reconciliation" },
+          { ref: "Revelation 12:11", note: "They overcame by the blood of the Lamb and the word of their testimony" },
+        ]
+      },
+      {
+        label: "Week 39", focus: "Serving and Giving",
+        reflection: "Stewardship is a spiritual discipline. Everything you have is God's — manage it accordingly.",
+        days: [
+          { ref: "Matthew 25:14–30", note: "The parable of the talents — stewardship and accountability" },
+          { ref: "Matthew 25:31–46", note: "Whatever you did for the least of these — mission as care" },
+          { ref: "Luke 21:1–4", note: "The widow's two coins — generosity from poverty" },
+          { ref: "2 Corinthians 9:6–15", note: "God loves a cheerful giver — sowing and reaping" },
+          { ref: "Proverbs 11:24–25", note: "One person gives freely, yet gains even more" },
+          { ref: "Acts 4:32–37", note: "No needy persons among them — radical generosity in the early church" },
+          { ref: "Malachi 3:10", note: "Test me in this — the invitation to bring the whole tithe" },
+        ]
+      },
+      {
+        label: "Week 40", focus: "Making Disciples",
+        reflection: "The Great Commission is not optional. This week, see discipleship as the core mission of your life.",
+        days: [
+          { ref: "Matthew 28:16–20", note: "Go and make disciples — the final command" },
+          { ref: "2 Timothy 2:1–7", note: "Entrust to reliable people who will teach others — four generations" },
+          { ref: "Colossians 1:28–29", note: "Proclaiming Christ, admonishing and teaching everyone" },
+          { ref: "Acts 2:42–47", note: "The early church model — Word, prayer, fellowship, witness" },
+          { ref: "John 13:34–35", note: "By this everyone will know — love as the mark of disciples" },
+          { ref: "Luke 9:1–6", note: "Sent out with authority — the disciples commissioned" },
+          { ref: "1 Thessalonians 1:2–10", note: "Your faith has become known everywhere — the viral church" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase XI", title: "Christlike Character", days: "Days 281–308",
+    theme: "Becoming who you already are in Christ. The transformation that happens from the inside out.",
+    anchor: "2 Corinthians 3:18 — \"Transformed into his image with ever-increasing glory.\"",
+    weeks: [
+      {
+        label: "Week 41", focus: "Humility",
+        reflection: "Humility is not low self-esteem. It is accurate self-knowledge in the light of God. This week, learn it.",
+        days: [
+          { ref: "Philippians 2:1–11", note: "Let this mind be in you — the humility of Christ" },
+          { ref: "Matthew 20:20–28", note: "Whoever wants to be great must be servant of all" },
+          { ref: "James 4:6–10", note: "God opposes the proud but gives grace to the humble" },
+          { ref: "Luke 14:7–14", note: "Take the lowest seat — the upside-down kingdom" },
+          { ref: "1 Peter 5:5–7", note: "Humble yourselves under God's mighty hand — he will lift you up" },
+          { ref: "Isaiah 66:1–2", note: "The one I esteem: humble and contrite in spirit" },
+          { ref: "Numbers 12:3", note: "Moses was very humble — the meekness of the most powerful man alive" },
+        ]
+      },
+      {
+        label: "Week 42", focus: "Courage and Boldness",
+        reflection: "Biblical courage is not the absence of fear — it is obedience in the presence of it. Build it this week.",
+        days: [
+          { ref: "Joshua 1:1–9", note: "Be strong and very courageous — God's triple command to Joshua" },
+          { ref: "Acts 4:1–31", note: "Bold in the face of threats — and the place was shaken" },
+          { ref: "Daniel 1:1–21", note: "Daniel resolved not to defile himself — courage in small things" },
+          { ref: "Esther 4:1–17", note: "For such a time as this — courage in the moment of destiny" },
+          { ref: "1 Samuel 17:40–50", note: "David and Goliath — faith-driven courage" },
+          { ref: "Acts 18:9–11", note: "Do not be afraid — keep on speaking — God's direct word of courage" },
+          { ref: "2 Timothy 1:7", note: "A spirit of power, love and self-discipline — revisit" },
+        ]
+      },
+      {
+        label: "Week 43", focus: "Integrity and Honesty",
+        reflection: "Your private life is your real life. This week builds the hidden character that public influence rests on.",
+        days: [
+          { ref: "Psalm 15", note: "Who may dwell on God's holy hill? — the character of the one God welcomes" },
+          { ref: "Proverbs 10:9", note: "Whoever walks in integrity walks securely" },
+          { ref: "Genesis 39:1–23", note: "Joseph and Potiphar's wife — integrity at personal cost" },
+          { ref: "Luke 16:10–12", note: "Faithful in little — trustworthy in much" },
+          { ref: "1 Timothy 3:1–13", note: "Above reproach — the character list for those who lead" },
+          { ref: "Colossians 3:22–25", note: "Whatever you do, work at it with all your heart, as for the Lord" },
+          { ref: "Zechariah 8:16–17", note: "Speak truth to each other — God's baseline standard" },
+        ]
+      },
+      {
+        label: "Week 44", focus: "Forgiveness and Mercy",
+        reflection: "Unforgiveness is a cage you lock from the inside. This week, Jesus gives you the key.",
+        days: [
+          { ref: "Matthew 18:21–35", note: "The unmerciful servant — the parable of forgiven-then-unforgiving" },
+          { ref: "Luke 23:34", note: "Father, forgive them — the greatest act of forgiveness" },
+          { ref: "Genesis 50:15–21", note: "Joseph forgives his brothers — you intended evil, God intended good" },
+          { ref: "Ephesians 4:29–32", note: "Forgive as the Lord forgave you — the standard and the motivation" },
+          { ref: "Colossians 3:12–14", note: "Clothe yourselves with compassion — love as the overcoat" },
+          { ref: "Romans 12:14–21", note: "Do not repay evil with evil — the third way" },
+          { ref: "Psalm 103:10–14", note: "He does not treat us as our sins deserve — receive it to give it" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase XII", title: "The Kingdom of God", days: "Days 309–336",
+    theme: "You are already living inside something enormous. These chapters give you eyes to see the Kingdom.",
+    anchor: "Matthew 6:33 — \"Seek first his kingdom and his righteousness.\"",
+    weeks: [
+      {
+        label: "Week 45", focus: "What Is the Kingdom?",
+        reflection: "The Kingdom is not a place on a map — it is the reign of God. This week, understand what you're living in.",
+        days: [
+          { ref: "Matthew 13:1–52", note: "Seven parables of the Kingdom — all different angles on the same reality" },
+          { ref: "Luke 17:20–21", note: "The Kingdom is in your midst — not far away" },
+          { ref: "Mark 1:14–15", note: "The Kingdom has come near — the announcement" },
+          { ref: "Romans 14:17", note: "The Kingdom is righteousness, peace and joy in the Holy Spirit" },
+          { ref: "Matthew 6:9–13", note: "Your Kingdom come — the Lord's prayer as Kingdom prayer" },
+          { ref: "John 18:33–37", note: "My Kingdom is not of this world — Jesus to Pilate" },
+          { ref: "Daniel 2:44", note: "God will set up a Kingdom that will never be destroyed" },
+        ]
+      },
+      {
+        label: "Week 46", focus: "The Sermon on the Mount",
+        reflection: "The longest unbroken teaching of Jesus. This week, read it as if for the first time.",
+        days: [
+          { ref: "Matthew 5:1–16", note: "The Beatitudes and salt and light" },
+          { ref: "Matthew 5:17–48", note: "You have heard it said — but I say to you" },
+          { ref: "Matthew 6:1–18", note: "Giving, prayer, fasting — the three hidden disciplines" },
+          { ref: "Matthew 6:19–34", note: "Treasure, eyes, masters, and anxiety" },
+          { ref: "Matthew 7:1–12", note: "Judging, asking, the golden rule" },
+          { ref: "Matthew 7:13–29", note: "Two gates, two trees, two houses — the Sermon's end" },
+          { ref: "Luke 6:17–49", note: "Luke's version of the Sermon — with additions" },
+        ]
+      },
+      {
+        label: "Week 47", focus: "Justice and the Kingdom",
+        reflection: "The God of the Bible is obsessed with justice for the poor, the widow, the stranger. His Kingdom demands it.",
+        days: [
+          { ref: "Micah 6:8", note: "Act justly, love mercy, walk humbly — the whole law in one verse" },
+          { ref: "Isaiah 1:16–17", note: "Stop doing wrong, seek justice — God's raw call to Israel" },
+          { ref: "Amos 5:21–24", note: "Let justice roll like a river — God rejecting worship without justice" },
+          { ref: "Proverbs 31:8–9", note: "Speak up for those who cannot speak for themselves" },
+          { ref: "Luke 4:16–21", note: "Good news to the poor — Jesus' inauguration speech" },
+          { ref: "James 2:14–26", note: "Faith without works is dead — the test is care for the vulnerable" },
+          { ref: "Revelation 21:22–27", note: "The glory of the nations brought into the New Jerusalem" },
+        ]
+      },
+      {
+        label: "Week 48", focus: "Church and Community",
+        reflection: "You cannot follow Jesus alone. The Kingdom is expressed in community. This week, embrace it.",
+        days: [
+          { ref: "Acts 2:42–47", note: "The early church — devotion, fellowship, breaking bread, prayer" },
+          { ref: "1 Corinthians 12:12–27", note: "One body, many parts — the theology of church community" },
+          { ref: "Ephesians 4:11–16", note: "Built up in love as each part does its work" },
+          { ref: "Romans 12:3–21", note: "Spiritual gifts and body life in practice" },
+          { ref: "Hebrews 10:24–25", note: "Do not give up meeting together — the command and the reason" },
+          { ref: "John 17:20–26", note: "That they may be one — Jesus' prayer for our unity" },
+          { ref: "Psalm 133", note: "How good and pleasant when brothers dwell in unity" },
+        ]
+      }
+    ]
+  },
+  {
+    num: "Phase XIII", title: "Eyes on Eternity", days: "Days 337–365",
+    theme: "The final movement. Setting your heart on things above. Living now in the light of what is coming.",
+    anchor: "Revelation 21:5 — \"I am making everything new.\"",
+    weeks: [
+      {
+        label: "Week 49", focus: "The Resurrection Hope",
+        reflection: "The resurrection is not plan B. It is the event that validates everything. Build your life on it.",
+        days: [
+          { ref: "1 Corinthians 15:1–28", note: "If Christ has not been raised — Paul's entire argument" },
+          { ref: "1 Corinthians 15:29–58", note: "Death swallowed up in victory — the final chapter" },
+          { ref: "John 20:1–31", note: "Easter morning — the empty tomb and the appearances" },
+          { ref: "Romans 6:1–14", note: "Buried with him, raised to new life — your resurrection now" },
+          { ref: "Philippians 3:10–14", note: "To know the power of the resurrection — Paul's driving ambition" },
+          { ref: "Luke 24:1–53", note: "The resurrection chapter — appearances, explanation, ascension" },
+          { ref: "Acts 1:1–11", note: "He ascended — and will come back in the same way" },
+        ]
+      },
+      {
+        label: "Week 50", focus: "The Return of Christ",
+        reflection: "He is coming back. That is not mythology — it is the anchor of Christian hope. This week, live ready.",
+        days: [
+          { ref: "Matthew 24:36–51", note: "No one knows the day or hour — but be ready" },
+          { ref: "Matthew 25:1–13", note: "The ten virgins — readiness is the posture of hope" },
+          { ref: "1 Thessalonians 4:13–18", note: "We who are alive will be caught up together with them" },
+          { ref: "2 Peter 3:8–14", note: "What kind of people ought you to be? — the ethical force of the return" },
+          { ref: "Revelation 1:7", note: "He is coming with the clouds — every eye will see him" },
+          { ref: "Revelation 22:12–21", note: "I am coming soon — the last words of the Bible" },
+          { ref: "Titus 2:11–14", note: "Waiting for the blessed hope — the glorious appearing" },
+        ]
+      },
+      {
+        label: "Week 51", focus: "The New Creation",
+        reflection: "Heaven is not the end. New Creation is. God is making all things new — including you.",
+        days: [
+          { ref: "Isaiah 65:17–25", note: "Behold, I will create new heavens and a new earth" },
+          { ref: "Romans 8:18–25", note: "The whole creation groans — waiting for adoption" },
+          { ref: "Revelation 21:1–8", note: "A new heaven and a new earth — the arrival" },
+          { ref: "Revelation 21:9–27", note: "The New Jerusalem — the city as bride" },
+          { ref: "Revelation 22:1–5", note: "The river of life — Eden restored and surpassed" },
+          { ref: "2 Corinthians 5:1–10", note: "We have a building from God, eternal in the heavens" },
+          { ref: "Colossians 3:1–4", note: "Set your hearts on things above — where Christ is seated" },
+        ]
+      },
+      {
+        label: "Week 52 + Days", focus: "A Full Year — Beginning Again",
+        reflection: "You have walked through 365 chapters. You are not the same person who started. Now — go deeper. Begin again with fresh eyes.",
+        days: [
+          { ref: "Psalm 63", note: "Day 1 revisited — does it hit differently now?" },
+          { ref: "Psalm 27", note: "One thing I have asked — revisit with a year of experience" },
+          { ref: "Romans 8:31–39", note: "If God is for us — your anchor for the year ahead" },
+          { ref: "Ephesians 3:14–21", note: "Pray Paul's prayer over yourself — you've earned this" },
+          { ref: "Hebrews 12:1–3", note: "Fixing our eyes on Jesus — run with perseverance" },
+          { ref: "Revelation 22:20", note: "Come, Lord Jesus — the posture of the complete believer" },
+          { ref: "Psalm 23", note: "Read it one last time. Slowly. Let it land." },
+          { ref: "Numbers 6:24–26", note: "The blessing — receive it over yourself as the year ends" },
+          { ref: "Revelation 21:5", note: "I am making everything new — including you. Amen." },
+        ]
+      }
+    ]
+  }
+];
+
+let dayCount = 0;
+const phaseStarts = [];
+
+function buildPlan() {
+  const container = document.getElementById('phases-container');
+  let globalDay = 1;
+  
+  PHASES.forEach((phase, pIndex) => {
+    phaseStarts.push(globalDay);
+    const phaseEl = document.createElement('div');
+    phaseEl.className = 'phase' + (pIndex === 0 ? ' active' : '');
+    phaseEl.id = `phase-${pIndex}`;
+
+    phaseEl.innerHTML = `
+      <div class="phase-header">
+        <div class="phase-number">${phase.num} · ${phase.days}</div>
+        <div class="phase-title">${phase.title}</div>
+        <div class="phase-theme">${phase.theme}</div>
+        <div class="phase-anchor">${phase.anchor}</div>
+      </div>
+      <div class="phase-divider"></div>
+    `;
+
+    phase.weeks.forEach((week, wIndex) => {
+      const weekEl = document.createElement('div');
+      weekEl.className = 'week' + (wIndex === 0 ? ' open' : '');
+
+      const daysHtml = week.days.map(day => {
+        const id = `day-${globalDay}`;
+        const saved = localStorage ? null : null; // handled in init
+        const dayNum = globalDay;
+        globalDay++;
+        dayCount++;
+        return `
+          <div class="day" id="${id}" onclick="toggleDay('${id}', ${dayNum})">
+            <div class="day-num">Day ${dayNum}</div>
+            <div class="day-content">
+              <span class="day-ref">${day.ref}</span>
+              <span class="day-note">${day.note}</span>
+            </div>
+            <div class="day-check">✓</div>
+          </div>
+        `;
+      }).join('');
+
+      weekEl.innerHTML = `
+        <div class="week-header" onclick="toggleWeek(this)">
+          <div>
+            <div class="week-label">${week.label} · Days ${phaseStarts[pIndex] + wIndex * 7}–${phaseStarts[pIndex] + wIndex * 7 + week.days.length - 1}</div>
+            <div class="week-focus">${week.focus}</div>
+          </div>
+          <div class="week-toggle">▾</div>
+        </div>
+        <div class="week-body">
+          <div class="reflection"><strong>Weekly Focus</strong><p>${week.reflection}</p></div>
+          ${daysHtml}
+        </div>
+      `;
+
+      phaseEl.appendChild(weekEl);
+    });
+
+    container.appendChild(phaseEl);
+  });
+
+  loadProgress();
+}
+
+function toggleWeek(headerEl) {
+  const week = headerEl.parentElement;
+  week.classList.toggle('open');
+}
+
+function toggleDay(id, dayNum) {
+  const el = document.getElementById(id);
+  el.classList.toggle('done');
+  saveProgress();
+}
+
+function showPhase(index) {
+  document.querySelectorAll('.phase').forEach((p, i) => {
+    p.classList.toggle('active', i === index);
+  });
+  document.querySelectorAll('#phase-nav button').forEach((b, i) => {
+    b.classList.toggle('active', i === index);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function saveProgress() {
+  try {
+    const done = [];
+    document.querySelectorAll('.day.done').forEach(el => done.push(el.id));
+    localStorage.setItem('bible365-progress', JSON.stringify(done));
+    updateProgress();
+  } catch(e) {}
+}
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('bible365-progress') || '[]');
+    saved.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('done');
+    });
+  } catch(e) {}
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.day').length;
+  const done = document.querySelectorAll('.day.done').length;
+  const pct = total ? (done / total * 100).toFixed(1) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-count').textContent = `${done} / ${total}`;
+}
+
+function resetProgress() {
+  if (confirm('Reset all progress? This cannot be undone.')) {
+    try { localStorage.removeItem('bible365-progress'); } catch(e) {}
+    document.querySelectorAll('.day.done').forEach(el => el.classList.remove('done'));
+    updateProgress();
+  }
+}
+
+buildPlan();
+</script>
+</body>
+</html>
